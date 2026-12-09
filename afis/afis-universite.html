@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Müzik Atölyesi – Üniversiteliler</title>
+<style>
+  @page { size: A3; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+  .poster {
+    width: 1190px; height: 1684px; margin: 0 auto; position: relative; overflow: hidden;
+    background: #0b1633; color: #fff;
+  }
+  /* ışık lekeleri */
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .g1 { width: 620px; height: 620px; background: #1e73c8; left: -160px; top: 180px; }
+  .g2 { width: 560px; height: 560px; background: #f07a10; right: -180px; top: 420px; opacity: .45; }
+  .g3 { width: 520px; height: 520px; background: #d7301e; left: 260px; top: 980px; opacity: .3; }
+
+  /* logo şeridi */
+  .logos {
+    position: relative; background: #fff; height: 150px; display: flex;
+    align-items: center; justify-content: space-between; padding: 0 60px;
+  }
+  .logos .gsb { height: 78px; }
+  .logos .gm { height: 138px; }
+
+  .content { position: relative; padding: 0 80px; }
+
+  .kicker {
+    margin-top: 50px; display: inline-block; font-family: "JetBrains Mono", monospace;
+    font-size: 26px; font-weight: 700; letter-spacing: 4px; color: #0b1633;
+    background: #6cbf2a; padding: 10px 22px; border-radius: 8px;
+  }
+  h1 {
+    font-family: "Inter Display", "Inter", sans-serif; font-weight: 900;
+    font-size: 124px; line-height: .92; letter-spacing: -3px; margin-top: 26px;
+  }
+  h1 .o { color: #f07a10; }
+  h1 .b { color: #4aa3ff; }
+  .sub {
+    margin-top: 26px; font-size: 33px; font-weight: 700; line-height: 1.25; color: #dfe8ff;
+  }
+  .sub strong { color: #fff; background: #d7301e; padding: 0 12px; border-radius: 6px; }
+
+  /* ekolayzer */
+  .eq { position: absolute; right: 80px; top: 250px; display: flex; gap: 12px; align-items: flex-end; height: 300px; }
+  .eq i { display: block; width: 26px; border-radius: 13px; }
+
+  .who {
+    margin-top: 46px; display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .who span {
+    font-size: 22px; font-weight: 700; padding: 11px 20px; border-radius: 40px;
+    border: 3px solid rgba(255,255,255,.85);
+  }
+  .who span.hi { background: #fff; color: #0b1633; }
+
+  .grid { margin-top: 58px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card {
+    background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.16);
+    border-radius: 22px; padding: 28px 28px;
+  }
+  .card .n { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700; }
+  .card h3 { font-size: 29px; font-weight: 800; margin-top: 8px; line-height: 1.15; }
+  .card p { font-size: 21px; color: #c3cfeb; margin-top: 10px; line-height: 1.35; }
+  .c1 .n { color: #4aa3ff; } .c2 .n { color: #f07a10; } .c3 .n { color: #ff5a45; } .c4 .n { color: #8ad94a; }
+
+  .when {
+    margin-top: 56px; display: flex; align-items: stretch; border-radius: 24px; overflow: hidden;
+  }
+  .when .l { background: #f07a10; padding: 26px 34px; font-weight: 900; font-size: 30px; line-height: 1.15; display: flex; align-items: center; }
+  .when .r { background: #fff; color: #0b1633; flex: 1; padding: 22px 34px; }
+  .when .r b { display: block; font-size: 38px; font-weight: 900; }
+  .when .r span { font-size: 25px; font-weight: 600; color: #3a4a6b; }
+
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 80px;
+    border-top: 2px solid rgba(255,255,255,.18);
+  }
+  .footer .cta { font-size: 30px; font-weight: 800; }
+  .footer .cta small { display: block; font-size: 21px; font-weight: 500; color: #c3cfeb; margin-top: 4px; }
+  .footer .tag { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #8ad94a; font-weight: 700; text-align: right; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+
+  <div class="logos">
+    <img class="gsb" src="gsb-logo.png" alt="T.C. Gençlik ve Spor Bakanlığı">
+    <img class="gm" src="gm-logo.jpg" alt="Denizli Gençlik Merkezi">
+  </div>
+
+  <div class="eq" aria-hidden="true">
+    <i style="height:120px;background:#4aa3ff"></i>
+    <i style="height:220px;background:#f07a10"></i>
+    <i style="height:160px;background:#ff5a45"></i>
+    <i style="height:280px;background:#8ad94a"></i>
+    <i style="height:190px;background:#4aa3ff"></i>
+    <i style="height:240px;background:#f07a10"></i>
+    <i style="height:130px;background:#ff5a45"></i>
+  </div>
+
+  <div class="content">
+    <span class="kicker">// ÜNİVERSİTELİLER İÇİN</span>
+    <h1>SAHNE<br><span class="o">SENİ</span><br><span class="b">BEKLİYOR.</span></h1>
+    <p class="sub">Denizli Gençlik Merkezi <strong>Müzik Atölyesi</strong><br>başlıyor. Çal, söyle, üret, sahneye çık.</p>
+
+    <div class="who">
+      <span class="hi">Konservatuvar</span>
+      <span class="hi">Müzik Öğretmenliği</span>
+      <span>Müzikle ilgilenen her bölüm</span>
+      <span>Her seviye</span>
+    </div>
+
+    <div class="grid">
+      <div class="card c1"><div class="n">01 /</div><h3>Jam session &amp; grup provaları</h3><p>Bağlama, gitar, klavye, ritim, vokal. Farklı bölümlerden müzisyenlerle birlikte çal.</p></div>
+      <div class="card c2"><div class="n">02 /</div><h3>Sahne deneyimi</h3><p>Dönem sonu atölye konseri ve şehirdeki etkinliklerde sahne alma fırsatı.</p></div>
+      <div class="card c3"><div class="n">03 /</div><h3>Gönüllü eğitmenlik</h3><p>Deneyimliysen yeni başlayanlara eşlik et, öğretmenlik deneyimi kazan.</p></div>
+      <div class="card c4"><div class="n">04 /</div><h3>CV'ne ekle</h3><p>Katılım ve gönüllülük belgesi. Çalmıyorsan da ses-ışık, video, organizasyon ekibine katıl.</p></div>
+    </div>
+
+    <div class="when">
+      <div class="l">TANIŞMA<br>BULUŞMASI</div>
+      <div class="r"><b>__ / __ / 2027 · Saat __:__</b><span>Denizli Gençlik Merkezi · Ücretsiz</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="cta">Kayıt için gençlik merkezimize uğra
+      <small>Enstrümanın varsa getir, yoksa sorun değil.</small></div>
+    <div class="tag">#DenizliGençlikMerkezi<br>#MüzikAtölyesi</div>
+  </div>
+</div>
+</body>
+</html>
