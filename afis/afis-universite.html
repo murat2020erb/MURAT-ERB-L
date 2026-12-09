@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Müzik Atölyesi – Üniversiteliler</title>
+<title>Gençlik Merkezi Gönüllü Müzik Grubu</title>
 <style>
   @page { size: A3; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +48,7 @@
   .eq i { display: block; width: 26px; border-radius: 13px; }
 
   .who {
-    margin-top: 46px; display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap;
   }
   .who span {
     font-size: 22px; font-weight: 700; padding: 11px 20px; border-radius: 40px;
@@ -56,24 +56,27 @@
   }
   .who span.hi { background: #fff; color: #0b1633; }
 
-  .grid { margin-top: 58px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .card {
     background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.16);
-    border-radius: 22px; padding: 28px 28px;
+    border-radius: 22px; padding: 22px 28px;
   }
   .card .n { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700; }
   .card h3 { font-size: 29px; font-weight: 800; margin-top: 8px; line-height: 1.15; }
   .card p { font-size: 21px; color: #c3cfeb; margin-top: 10px; line-height: 1.35; }
   .c1 .n { color: #4aa3ff; } .c2 .n { color: #f07a10; } .c3 .n { color: #ff5a45; } .c4 .n { color: #8ad94a; }
 
-  .when {
-    margin-top: 56px; display: flex; align-items: stretch; border-radius: 24px; overflow: hidden;
+  .apply {
+    margin-top: 32px; display: flex; align-items: center; gap: 34px;
+    background: #fff; color: #0b1633; border-radius: 26px; padding: 26px 34px;
   }
-  .when .l { background: #f07a10; padding: 26px 34px; font-weight: 900; font-size: 30px; line-height: 1.15; display: flex; align-items: center; }
-  .when .r { background: #fff; color: #0b1633; flex: 1; padding: 22px 34px; }
-  .when .r b { display: block; font-size: 38px; font-weight: 900; }
-  .when .r span { font-size: 25px; font-weight: 600; color: #3a4a6b; }
-
+  .apply .qr { width: 210px; height: 210px; flex: none; }
+  .apply .txt { flex: 1; }
+  .apply .lbl { display: inline-block; background: #f07a10; color: #fff; font-weight: 900;
+    font-size: 24px; letter-spacing: 2px; padding: 8px 16px; border-radius: 8px; }
+  .apply h2 { font-family: "Inter Display", "Inter", sans-serif; font-size: 50px; font-weight: 900; margin-top: 12px; line-height: 1.05; }
+  .apply .url { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; color: #1e73c8; margin-top: 12px; }
+  .apply .meta { font-size: 23px; font-weight: 600; color: #3a4a6b; margin-top: 6px; }
   .footer {
     position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
     display: flex; align-items: center; justify-content: space-between; padding: 0 80px;
@@ -106,7 +109,7 @@
   <div class="content">
     <span class="kicker">// ÜNİVERSİTELİLER İÇİN</span>
     <h1>SAHNE<br><span class="o">SENİ</span><br><span class="b">BEKLİYOR.</span></h1>
-    <p class="sub">Denizli Gençlik Merkezi <strong>Müzik Atölyesi</strong><br>başlıyor. Çal, söyle, üret, sahneye çık.</p>
+    <p class="sub">Denizli Gençlik Merkezi <strong>Gönüllü Müzik Grubu</strong><br>kuruluyor. Çal, söyle, üret, sahneye çık.</p>
 
     <div class="who">
       <span class="hi">Konservatuvar</span>
@@ -117,22 +120,22 @@
 
     <div class="grid">
       <div class="card c1"><div class="n">01 /</div><h3>Jam session &amp; grup provaları</h3><p>Bağlama, gitar, klavye, ritim, vokal. Farklı bölümlerden müzisyenlerle birlikte çal.</p></div>
-      <div class="card c2"><div class="n">02 /</div><h3>Sahne deneyimi</h3><p>Dönem sonu atölye konseri ve şehirdeki etkinliklerde sahne alma fırsatı.</p></div>
+      <div class="card c2"><div class="n">02 /</div><h3>Sahne deneyimi</h3><p>Dönem sonu grup konseri ve şehirdeki etkinliklerde sahne alma fırsatı.</p></div>
       <div class="card c3"><div class="n">03 /</div><h3>Gönüllü eğitmenlik</h3><p>Deneyimliysen yeni başlayanlara eşlik et, öğretmenlik deneyimi kazan.</p></div>
       <div class="card c4"><div class="n">04 /</div><h3>CV'ne ekle</h3><p>Katılım ve gönüllülük belgesi. Çalmıyorsan da ses-ışık, video, organizasyon ekibine katıl.</p></div>
     </div>
 
-    <div class="when">
-      <div class="l">TANIŞMA<br>BULUŞMASI</div>
-      <div class="r"><b>__ / __ / 2027 · Saat __:__</b><span>Denizli Gençlik Merkezi · Ücretsiz</span></div>
+    <div class="apply">
+      <img class="qr" src="basvuru-qr.svg" alt="Başvuru formu QR kodu">
+      <div class="txt">
+        <span class="lbl">GÖNÜLLÜ OL</span>
+        <h2>QR kodu okut,<br>formu doldur.</h2>
+        <div class="url">forms.gle/b8c2dMJK6ejZtwfs6</div>
+        <div class="meta">Ücretsiz · Enstrümanın yoksa da gel · #GönüllüMüzikGrubu</div>
+      </div>
     </div>
   </div>
 
-  <div class="footer">
-    <div class="cta">Kayıt için gençlik merkezimize uğra
-      <small>Enstrümanın varsa getir, yoksa sorun değil.</small></div>
-    <div class="tag">#DenizliGençlikMerkezi<br>#MüzikAtölyesi</div>
-  </div>
 </div>
 </body>
 </html>
