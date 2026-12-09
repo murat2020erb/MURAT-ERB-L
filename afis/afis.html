@@ -15,100 +15,93 @@
   @font-face{font-family:Bebas;src:url(assets/bebas-neue-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
   @font-face{font-family:Bebas;src:url(assets/bebas-neue-latin-ext-400-normal.woff2);unicode-range:U+0100-02AF,U+1E00-1EFF}
 
-  :root{
-    --red:#DB0D15;      /* bakanlık logosundaki kırmızı */
-    --red-dk:#A8070E;
-    --red-dkr:#7E050A;
-    --cream:#FFF6F0;
-  }
+  
+  :root{--red:#DB0D15;--red-dk:#A8070E;--red-dkr:#7E050A;--yel:#FFD23F}
   @page{size:297mm 420mm;margin:0}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#ddd}
-  .poster{
-    width:1123px;height:1587px;position:relative;overflow:hidden;margin:0 auto;
-    background:var(--red);font-family:Mont,sans-serif;color:#fff;
-  }
-
-  /* ---------- Arka plan süslemeleri ---------- */
-  .bg-ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.14)}
-  .bg-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.10)}
-  .stripes{position:absolute;inset:0;
-    background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 22px,transparent 22px 60px)}
+  .poster{width:1123px;height:1587px;position:relative;overflow:hidden;margin:0 auto;
+    background:var(--red);font-family:Mont,sans-serif;color:#fff}
   .glow{position:absolute;inset:0;
-    background:radial-gradient(900px 700px at 80% 25%,rgba(255,80,80,.45),transparent 65%),
-               radial-gradient(800px 600px at 0% 100%,rgba(90,0,5,.55),transparent 70%)}
+    background:radial-gradient(700px 600px at 85% 30%,rgba(255,90,90,.5),transparent 65%),
+               radial-gradient(800px 700px at 0% 95%,rgba(90,0,5,.55),transparent 70%)}
+  .rays{position:absolute;left:50%;top:420px;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;
+    background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,transparent 6deg 15deg);
+    -webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%)}
+  .sil{position:absolute;inset:0} .sil svg{position:absolute}
+  .sil svg.d{fill:var(--red-dkr);opacity:.30} .sil svg.w{fill:#fff;opacity:.08}
+  .conf i,.conf b{position:absolute;display:block;opacity:.85}
+  .conf b{font-weight:400;line-height:1}
 
-  .sil{position:absolute;inset:0;pointer-events:none}
-  .sil svg{position:absolute}
-  .sil svg.d{fill:var(--red-dkr);opacity:.36}
-  .sil svg.w{fill:#fff;opacity:.11}
-
-  /* ---------- Üst beyaz şerit / logolar ---------- */
-  .header{
-    position:absolute;top:0;left:0;right:0;height:200px;background:#fff;
+  .header{position:absolute;top:0;left:0;right:0;height:200px;background:#fff;z-index:2;
     display:flex;align-items:center;justify-content:space-between;padding:0 64px;
-    clip-path:polygon(0 0,100% 0,100% 82%,0 100%);
-  }
-  .header img.gsb{height:118px}
-  .header img.gm{height:192px;margin-top:-14px}
+    clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+  .header img.gsb{height:118px} .header img.gm{height:192px;margin-top:-14px}
 
-  /* ---------- Başlık ---------- */
-  .hero{position:absolute;top:232px;left:0;right:0;text-align:center}
-  .kicker{font-weight:800;letter-spacing:9px;font-size:24px;opacity:.95}
-  .title{font-family:Bebas,Mont,sans-serif;line-height:.9;margin-top:40px;
-         text-shadow:0 8px 0 var(--red-dkr)}
-  .title .l1{display:block;font-size:138px;letter-spacing:4px}
-  .title .l2{display:block;font-size:232px;margin-top:22px;letter-spacing:6px}
-  .slogan{
-    display:inline-flex;align-items:center;gap:18px;margin-top:26px;
-    background:#fff;color:var(--red);padding:16px 40px;border-radius:999px;
-    font-weight:900;font-size:36px;letter-spacing:1px;transform:rotate(-2deg);
-    box-shadow:0 10px 0 var(--red-dkr);
-  }
-  .slogan svg{width:34px;height:34px;fill:var(--red)}
+  .hero{position:absolute;top:222px;left:0;right:0;text-align:center;z-index:2}
+  .title{font-family:Bebas,Mont,sans-serif;line-height:.9}
+  .title .l1{display:inline-block;font-size:128px;letter-spacing:4px;color:var(--yel);
+    transform:rotate(-3deg);text-shadow:0 7px 0 var(--red-dkr)}
+  .title .l2{display:block;font-size:236px;letter-spacing:6px;margin-top:18px;
+    text-shadow:6px 9px 0 var(--red-dkr),12px 18px 0 rgba(0,0,0,.18)}
+  .slogan{display:inline-flex;align-items:center;gap:16px;margin-top:22px;
+    background:var(--yel);color:var(--red-dkr);padding:14px 38px;border-radius:999px;
+    font-weight:900;font-size:34px;transform:rotate(-2.5deg);box-shadow:0 9px 0 var(--red-dkr)}
+  .slogan svg{width:32px;height:32px;fill:var(--red)}
 
-  /* ---------- Tarih / saat ---------- */
-  .when{position:absolute;top:812px;left:80px;right:80px;display:flex;
-        border-radius:26px;overflow:hidden;box-shadow:0 12px 0 var(--red-dkr)}
-  .when > div{flex:1;display:flex;align-items:center;justify-content:center;gap:22px;padding:22px 10px}
-  .when .date{background:#fff;color:var(--red)}
-  .when .time{background:var(--red-dkr);color:#fff}
-  .when .big{font-family:Bebas,Mont,sans-serif;font-size:92px;line-height:.9;white-space:nowrap;padding-top:8px}
-  .when .small{font-weight:800;font-size:28px;line-height:1.15;letter-spacing:2px;text-align:left}
-  .when svg{width:62px;height:62px}
+  .when{position:absolute;top:705px;left:70px;right:70px;display:flex;z-index:2;
+    border-radius:24px;overflow:hidden;box-shadow:0 10px 0 var(--red-dkr);transform:rotate(1deg)}
+  .when>div{flex:1;display:flex;align-items:center;justify-content:center;gap:20px;padding:16px 10px}
+  .when .date{background:#fff;color:var(--red)} .when .time{background:var(--red-dkr)}
+  .when .big{font-family:Bebas,Mont,sans-serif;font-size:86px;line-height:.9;white-space:nowrap;padding-top:8px}
+  .when .small{font-weight:900;font-size:26px;line-height:1.15;letter-spacing:2px}
+  .when svg{width:56px;height:56px}
 
-  /* ---------- Etkinlikler ---------- */
-  .acts{position:absolute;top:992px;left:80px;right:80px;display:grid;
-        grid-template-columns:1.35fr 1fr;gap:28px}
-  .card{background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.28);
-        border-radius:26px;padding:26px 28px 22px}
-  .card h3{font-weight:900;font-size:27px;letter-spacing:3px;margin-bottom:18px;
-           display:flex;align-items:center;gap:12px}
-  .card h3::after{content:"";flex:1;height:3px;background:rgba(255,255,255,.45);border-radius:3px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
-  .item{display:flex;align-items:center;gap:14px;font-weight:800;font-size:23px;line-height:1.15}
-  .ico{flex:none;width:62px;height:62px;border-radius:50%;background:#fff;
-       display:flex;align-items:center;justify-content:center}
-  .ico svg{width:38px;height:38px;fill:none;stroke:var(--red);stroke-width:2.4;
-           stroke-linecap:round;stroke-linejoin:round}
-  .list1{display:flex;flex-direction:column;gap:20px}
-  .more{margin-top:18px;background:#fff;color:var(--red);border-radius:16px;
-        padding:12px 16px;font-weight:900;font-size:21px;text-align:center}
+  .col{position:absolute;left:60px;width:620px;z-index:2}
+  .card{background:#fff;color:var(--red-dkr);border-radius:28px;padding:22px 26px;
+    box-shadow:0 10px 0 var(--red-dkr)}
+  .card h3{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:24px;
+    letter-spacing:3px;padding:8px 18px;border-radius:12px;margin-bottom:16px;transform:rotate(-2deg)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .item{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;line-height:1.12}
+  .ico{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);
+    display:flex;align-items:center;justify-content:center}
+  .ico svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .grid2 .item:nth-child(4n+2) .ico,.grid2 .item:nth-child(4n+3) .ico,.grid3 .item:nth-child(2) .ico{background:var(--red-dkr)}
+  .more{margin-top:16px;background:var(--yel);color:var(--red-dkr);border-radius:14px;
+    padding:10px;font-weight:900;font-size:21px;text-align:center}
 
-  /* ---------- Alt bilgi ---------- */
-  .footer{position:absolute;left:0;right:0;bottom:0;height:165px;background:#fff;color:var(--red);
-          clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);
-          display:flex;align-items:flex-end;justify-content:space-between;padding:0 70px 30px;gap:30px}
-  .footer .inv{font-weight:900;font-size:38px;line-height:1;white-space:nowrap}
-  .footer .inv span{display:block;font-weight:700;font-size:22px;color:#333;margin-top:8px}
-  .footer .place{display:flex;align-items:center;gap:12px;font-weight:900;font-size:26px;line-height:1.15;text-align:left;white-space:nowrap}
-  .footer .place svg{width:44px;height:44px;fill:var(--red)}
+  .polaroid{position:absolute;left:712px;top:875px;width:360px;background:#fff;padding:16px 16px 0;
+    border-radius:6px;transform:rotate(5deg);box-shadow:0 14px 30px rgba(0,0,0,.35);z-index:3}
+  .polaroid .ph{height:285px;border-radius:3px;background:#b3060d center/cover no-repeat;
+    background-image:url(assets/genc-ofis.jpg),linear-gradient(135deg,#f3b0b3,#e2585e)}
+  .polaroid .cap{color:var(--red-dkr);text-align:center;padding:14px 4px 18px;font-weight:900;
+    font-size:23px;line-height:1.15}
+  .polaroid .cap small{display:block;font-weight:700;font-size:17px;color:#555;margin-top:4px}
+  .tape{position:absolute;top:-18px;left:50%;width:130px;height:38px;margin-left:-65px;
+    background:rgba(255,210,63,.85);transform:rotate(-4deg)}
+  .pin{position:absolute;right:-26px;top:-34px;width:78px;height:78px;transform:rotate(-8deg)}
+
+  .burst{position:absolute;left:870px;top:1262px;width:178px;height:178px;z-index:4;
+    transform:rotate(12deg);display:flex;align-items:center;justify-content:center;text-align:center}
+  .burst svg{position:absolute;inset:0;fill:var(--yel);filter:drop-shadow(0 6px 0 var(--red-dkr))}
+  .burst span{position:relative;color:var(--red-dkr);font-weight:900;font-size:22px;line-height:1.05}
+  .burst span b{display:block;font-family:Bebas,Mont,sans-serif;font-weight:400;font-size:46px;color:var(--red)}
+
+  .footer{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;color:var(--red);z-index:2;
+    clip-path:polygon(0 24%,100% 0,100% 100%,0 100%);
+    display:flex;align-items:flex-end;justify-content:space-between;padding:0 64px 28px;gap:24px}
+  .footer .inv{font-weight:900;font-size:36px;line-height:1;white-space:nowrap}
+  .footer .inv span{display:block;font-weight:700;font-size:20px;color:#333;margin-top:8px}
+  .footer .place{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;line-height:1.15;white-space:nowrap}
+  .footer .place svg{width:42px;height:42px;fill:var(--red)}
 </style>
 </head>
 <body>
 <div class="poster">
   <div class="glow"></div>
-  <div class="stripes"></div>
+  <div class="rays"></div>
   <!-- Arka plan: gençlik & spor figürleri (Material Design Icons, Apache 2.0) -->
   <div class="sil">
   <svg class="d" style="left:-40px;top:215px;width:330px;height:330px;transform:rotate(-6deg)" viewBox="0 0 24 24"><path d="M16.5,5.5A2,2 0 0,0 18.5,3.5A2,2 0 0,0 16.5,1.5A2,2 0 0,0 14.5,3.5A2,2 0 0,0 16.5,5.5M12.9,19.4L13.9,15L16,17V23H18V15.5L15.9,13.5L16.5,10.5C17.89,12.09 19.89,13 22,13V11C20.24,11.03 18.6,10.11 17.7,8.6L16.7,7C16.34,6.4 15.7,6 15,6C14.7,6 14.5,6.1 14.2,6.1L9,8.3V13H11V9.6L12.8,8.9L11.2,17L6.3,16L5.9,18L12.9,19.4M4,9A1,1 0 0,1 3,8A1,1 0 0,1 4,7H7V9H4M5,5A1,1 0 0,1 4,4A1,1 0 0,1 5,3H10V5H5M3,13A1,1 0 0,1 2,12A1,1 0 0,1 3,11H7V13H3Z"/></svg>
@@ -132,23 +125,85 @@
   <svg class="w" style="left:960px;top:900px;width:150px;height:150px;transform:rotate(0deg)" viewBox="0 0 24 24"><path d="M13 2C11.9 2 11 2.9 11 4C11 5.11 11.9 6 13 6C14.11 6 15 5.11 15 4C15 2.9 14.11 2 13 2M4 7V9H10V15L4.93 20.07L6.34 21.5L13.06 14.77L17 17.13V21H19V16.57C19 16.21 18.82 15.89 18.5 15.71L15 13.6V9H21V7H4Z"/></svg>
   <svg class="d" style="left:110px;top:1000px;width:220px;height:220px;transform:rotate(0deg)" viewBox="0 0 24 24"><path d="M15.83 10.43A6.93 6.93 0 0 1 18.39 14.86A6.64 6.64 0 0 1 17.5 19.5L15.78 18.5A5 5 0 0 0 16.44 16A5.22 5.22 0 0 0 15.46 13.06L9.18 23.93L7.44 22.95L10.44 17.75L8.71 16.76L7.21 19.34L5.5 18.36L10.63 9.45A7 7 0 0 1 8.8 5.46A6.91 6.91 0 0 1 9.69 1.1L11.43 2.13A4.84 4.84 0 0 0 10.91 5.9A4.74 4.74 0 0 0 13.21 8.93M16 5A2 2 0 1 0 18 7A2 2 0 0 0 16 5M13.5 1A1.5 1.5 0 1 0 15 2.5A1.5 1.5 0 0 0 13.5 1Z"/></svg>
   </div>
-  <div class="bg-ring" style="width:620px;height:620px;right:-220px;top:170px"></div>
-  <div class="bg-ring" style="width:420px;height:420px;right:-120px;top:270px"></div>
-  <div class="bg-ring" style="width:520px;height:520px;left:-300px;top:560px"></div>
-  <div class="bg-dot"  style="width:34px;height:34px;left:96px;top:300px"></div>
-  <div class="bg-dot"  style="width:18px;height:18px;left:170px;top:610px"></div>
-  <div class="bg-dot"  style="width:26px;height:26px;right:120px;top:690px"></div>
-  <div class="bg-dot"  style="width:14px;height:14px;right:230px;top:262px"></div>
+  <div class="conf">
+    <i style="left:673px;top:523px;width:14px;height:26px;background:#fff;transform:rotate(166deg)"></i>
+    <b style="left:202px;top:963px;color:#7E050A;transform:rotate(14deg);font-size:21px">✦</b>
+    <i style="left:86px;top:391px;width:8px;height:26px;background:#fff;transform:rotate(107deg)"></i>
+    <b style="left:879px;top:336px;color:#7E050A;transform:rotate(31deg);font-size:28px">✦</b>
+    <i style="left:136px;top:1396px;width:9px;height:18px;background:#7E050A;transform:rotate(101deg)"></i>
+    <i style="left:282px;top:808px;width:12px;height:12px;border-radius:50%;background:#fff"></i>
+    <i style="left:380px;top:426px;width:13px;height:13px;border-radius:50%;background:#7E050A"></i>
+    <i style="left:209px;top:1336px;width:9px;height:25px;background:#FFD23F;transform:rotate(144deg)"></i>
+    <i style="left:1098px;top:1090px;width:15px;height:15px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:750px;top:828px;width:11px;height:11px;border-radius:50%;background:#fff"></i>
+    <i style="left:177px;top:1391px;width:13px;height:13px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:929px;top:804px;width:11px;height:20px;background:#7E050A;transform:rotate(18deg)"></i>
+    <i style="left:710px;top:526px;width:13px;height:19px;background:#fff;transform:rotate(107deg)"></i>
+    <i style="left:652px;top:911px;width:15px;height:15px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:150px;top:406px;width:9px;height:9px;border-radius:50%;background:#FFD23F"></i>
+    <b style="left:134px;top:849px;color:#7E050A;transform:rotate(174deg);font-size:22px">✦</b>
+    <i style="left:800px;top:925px;width:12px;height:19px;background:#FFD23F;transform:rotate(118deg)"></i>
+    <i style="left:1021px;top:335px;width:9px;height:24px;background:#fff;transform:rotate(73deg)"></i>
+    <i style="left:810px;top:1231px;width:16px;height:16px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:579px;top:495px;width:11px;height:23px;background:#fff;transform:rotate(140deg)"></i>
+    <i style="left:789px;top:687px;width:9px;height:28px;background:#fff;transform:rotate(21deg)"></i>
+    <i style="left:487px;top:239px;width:10px;height:18px;background:#fff;transform:rotate(150deg)"></i>
+    <i style="left:308px;top:1073px;width:13px;height:13px;border-radius:50%;background:#7E050A"></i>
+    <i style="left:267px;top:1270px;width:8px;height:8px;border-radius:50%;background:#7E050A"></i>
+    <i style="left:945px;top:1360px;width:8px;height:25px;background:#fff;transform:rotate(101deg)"></i>
+    <b style="left:830px;top:342px;color:#fff;transform:rotate(17deg);font-size:25px">✦</b>
+    <i style="left:342px;top:440px;width:8px;height:27px;background:#FFD23F;transform:rotate(153deg)"></i>
+    <i style="left:319px;top:1313px;width:9px;height:9px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:435px;top:985px;width:10px;height:27px;background:#fff;transform:rotate(162deg)"></i>
+    <b style="left:755px;top:1186px;color:#FFD23F;transform:rotate(29deg);font-size:25px">✦</b>
+    <i style="left:993px;top:1205px;width:13px;height:23px;background:#FFD23F;transform:rotate(21deg)"></i>
+    <i style="left:552px;top:1195px;width:12px;height:23px;background:#fff;transform:rotate(132deg)"></i>
+    <i style="left:310px;top:1327px;width:13px;height:19px;background:#FFD23F;transform:rotate(135deg)"></i>
+    <i style="left:544px;top:1276px;width:9px;height:26px;background:#FFD23F;transform:rotate(42deg)"></i>
+    <b style="left:1039px;top:890px;color:#fff;transform:rotate(156deg);font-size:30px">✦</b>
+    <i style="left:409px;top:705px;width:11px;height:23px;background:#fff;transform:rotate(58deg)"></i>
+    <i style="left:69px;top:272px;width:13px;height:27px;background:#FFD23F;transform:rotate(120deg)"></i>
+    <i style="left:715px;top:1130px;width:8px;height:21px;background:#FFD23F;transform:rotate(93deg)"></i>
+    <i style="left:972px;top:617px;width:8px;height:8px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:991px;top:919px;width:11px;height:21px;background:#FFD23F;transform:rotate(169deg)"></i>
+    <i style="left:989px;top:580px;width:14px;height:24px;background:#fff;transform:rotate(162deg)"></i>
+    <i style="left:958px;top:1037px;width:9px;height:18px;background:#FFD23F;transform:rotate(40deg)"></i>
+    <b style="left:319px;top:1168px;color:#fff;transform:rotate(156deg);font-size:25px">✦</b>
+    <i style="left:727px;top:534px;width:8px;height:28px;background:#7E050A;transform:rotate(140deg)"></i>
+    <b style="left:220px;top:1293px;color:#fff;transform:rotate(111deg);font-size:21px">✦</b>
+    <i style="left:442px;top:272px;width:9px;height:27px;background:#FFD23F;transform:rotate(54deg)"></i>
+    <b style="left:677px;top:746px;color:#7E050A;transform:rotate(107deg);font-size:18px">✦</b>
+    <i style="left:734px;top:1153px;width:16px;height:16px;border-radius:50%;background:#7E050A"></i>
+    <i style="left:277px;top:1304px;width:15px;height:15px;border-radius:50%;background:#fff"></i>
+    <i style="left:385px;top:223px;width:12px;height:19px;background:#fff;transform:rotate(44deg)"></i>
+    <i style="left:136px;top:882px;width:9px;height:9px;border-radius:50%;background:#7E050A"></i>
+    <i style="left:126px;top:723px;width:8px;height:26px;background:#fff;transform:rotate(70deg)"></i>
+    <i style="left:936px;top:1365px;width:16px;height:16px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:1058px;top:623px;width:15px;height:15px;border-radius:50%;background:#FFD23F"></i>
+    <b style="left:1049px;top:722px;color:#7E050A;transform:rotate(66deg);font-size:21px">✦</b>
+    <i style="left:926px;top:495px;width:10px;height:19px;background:#fff;transform:rotate(31deg)"></i>
+    <i style="left:502px;top:1092px;width:9px;height:9px;border-radius:50%;background:#FFD23F"></i>
+    <b style="left:326px;top:964px;color:#fff;transform:rotate(64deg);font-size:25px">✦</b>
+    <i style="left:459px;top:407px;width:13px;height:21px;background:#fff;transform:rotate(124deg)"></i>
+    <i style="left:340px;top:1098px;width:9px;height:23px;background:#7E050A;transform:rotate(103deg)"></i>
+    <i style="left:662px;top:403px;width:11px;height:25px;background:#FFD23F;transform:rotate(4deg)"></i>
+    <i style="left:47px;top:1002px;width:16px;height:16px;border-radius:50%;background:#FFD23F"></i>
+    <i style="left:141px;top:446px;width:10px;height:18px;background:#fff;transform:rotate(26deg)"></i>
+    <b style="left:381px;top:768px;color:#fff;transform:rotate(108deg);font-size:28px">✦</b>
+    <b style="left:539px;top:1046px;color:#fff;transform:rotate(137deg);font-size:27px">✦</b>
+    <i style="left:1022px;top:884px;width:13px;height:20px;background:#FFD23F;transform:rotate(71deg)"></i>
+    <i style="left:881px;top:363px;width:12px;height:12px;border-radius:50%;background:#FFD23F"></i>
+    <b style="left:181px;top:670px;color:#FFD23F;transform:rotate(67deg);font-size:25px">✦</b>
+    <b style="left:33px;top:909px;color:#7E050A;transform:rotate(106deg);font-size:22px">✦</b>
+    <b style="left:274px;top:303px;color:#7E050A;transform:rotate(61deg);font-size:20px">✦</b>
+  </div>
 
-  <!-- Logolar -->
   <div class="header">
     <img class="gsb" src="assets/gsb-logo.png" alt="T.C. Gençlik ve Spor Bakanlığı">
     <img class="gm"  src="assets/denizli-gm-logo.jpg" alt="Denizli Gençlik Merkezi">
   </div>
 
-  <!-- Başlık -->
   <div class="hero">
-    <div class="kicker">DENİZLİ GENÇLİK MERKEZİ SUNAR</div>
     <h1 class="title"><span class="l1">GENÇLİK VE SPOR</span><span class="l2">FESTİVALİ</span></h1>
     <div class="slogan">
       <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
@@ -157,12 +212,10 @@
     </div>
   </div>
 
-  <!-- Tarih -->
   <div class="when">
     <div class="date">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-      <span class="big">14</span>
-      <span class="small">ARALIK<br>PAZARTESİ</span>
+      <span class="big">14</span><span class="small">ARALIK<br>PAZARTESİ</span>
     </div>
     <div class="time">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
@@ -170,43 +223,44 @@
     </div>
   </div>
 
-  <!-- Etkinlikler -->
-  <div class="acts">
+  <div class="col" style="top:875px">
     <div class="card">
-      <h3>SPOR ETKİNLİKLERİ</h3>
+      <h3>🏆 SPOR</h3>
       <div class="grid2">
-        <div class="item"><span class="ico"><!-- okçuluk -->
-          <svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="7"/><circle cx="10" cy="14" r="3.5"/><path d="M10 14 21 3M17 3h4v4"/></svg></span>Okçuluk</div>
-        <div class="item"><span class="ico"><!-- bilek güreşi -->
-          <svg viewBox="0 0 24 24"><path d="M4 20l5-6M20 20l-5-6"/><path d="M8.5 14.5c-.8-2.4.2-5 2.4-6.1l2.2-1.1c1.9-.9 4 .4 4 2.5 0 1.2-.7 2.3-1.8 2.8l-1.8.8"/><path d="M15.3 14c.8-2.4-.2-5-2.4-6.1"/><path d="M11 5V3M15 5l1-1.6"/></svg></span>Bilek Güreşi</div>
-        <div class="item"><span class="ico"><!-- masa tenisi -->
-          <svg viewBox="0 0 24 24"><circle cx="10" cy="9" r="6.5"/><path d="m14.6 13.6 5.4 5.4a1.4 1.4 0 0 1-2 2l-5.4-5.4"/><circle cx="19.5" cy="5" r="1.8"/></svg></span>Masa Tenisi</div>
-        <div class="item"><span class="ico"><!-- dart -->
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><circle cx="11" cy="13" r=".8"/><path d="m11 13 7-7M17 3l1 3 3 1"/></svg></span>Dart</div>
-        <div class="item"><span class="ico"><!-- penaltı -->
-          <svg viewBox="0 0 24 24"><path d="M2 18V5h20v13"/><path d="M5 5v10h14V5" stroke-dasharray="1.6 1.6"/><circle cx="12" cy="18.5" r="3"/></svg></span>Mini Kale<br>Penaltı Yarışı</div>
-        <div class="item"><span class="ico"><!-- basketbol -->
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg></span>Mini Basketbol<br>Yarışması</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="7"/><circle cx="10" cy="14" r="3.5"/><path d="M10 14 21 3M17 3h4v4"/></svg></span>Okçuluk</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l5-6M20 20l-5-6"/><path d="M8.5 14.5c-.8-2.4.2-5 2.4-6.1l2.2-1.1c1.9-.9 4 .4 4 2.5 0 1.2-.7 2.3-1.8 2.8l-1.8.8"/><path d="M15.3 14c.8-2.4-.2-5-2.4-6.1"/><path d="M11 5V3M15 5l1-1.6"/></svg></span>Bilek Güreşi</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="9" r="6.5"/><path d="m14.6 13.6 5.4 5.4a1.4 1.4 0 0 1-2 2l-5.4-5.4"/><circle cx="19.5" cy="5" r="1.8"/></svg></span>Masa Tenisi</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><circle cx="11" cy="13" r=".8"/><path d="m11 13 7-7M17 3l1 3 3 1"/></svg></span>Dart</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 18V5h20v13"/><path d="M5 5v10h14V5" stroke-dasharray="1.6 1.6"/><circle cx="12" cy="18.5" r="3"/></svg></span>Mini Kale<br>Penaltı Yarışı</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg></span>Mini Basketbol<br>Yarışması</div>
       </div>
     </div>
-
+  </div>
+  <div class="col" style="top:1190px">
     <div class="card">
-      <h3>SANAT &amp; KÜLTÜR</h3>
-      <div class="list1">
-        <div class="item"><span class="ico"><!-- tiyatro -->
-          <svg viewBox="0 0 24 24"><path d="M3 4h10v6a5 5 0 0 1-10 0z"/><path d="M6 8h.01M10 8h.01M6 11.5a2 2 0 0 0 4 0"/><path d="M13 9h8v6a4.5 4.5 0 0 1-8.6 1.8"/><path d="M15.5 12.5h.01M18.5 12.5h.01M15.3 16.5a2 2 0 0 1 3.4 0"/></svg></span>Tiyatro</div>
-        <div class="item"><span class="ico"><!-- el sanatları -->
-          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.2-2.3 1.5-2.3H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></span>El Sanatları</div>
-        <div class="item"><span class="ico"><!-- müzik -->
-          <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>Müzik</div>
+      <h3>🎭 SANAT &amp; KÜLTÜR</h3>
+      <div class="grid3">
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h10v6a5 5 0 0 1-10 0z"/><path d="M6 8h.01M10 8h.01M6 11.5a2 2 0 0 0 4 0"/><path d="M13 9h8v6a4.5 4.5 0 0 1-8.6 1.8"/><path d="M15.5 12.5h.01M18.5 12.5h.01M15.3 16.5a2 2 0 0 1 3.4 0"/></svg></span>Tiyatro</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.2-2.3 1.5-2.3H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></span>El<br>Sanatları</div>
+        <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>Müzik</div>
       </div>
-      <div class="more">★ ve çeşitli sürpriz etkinlikler!</div>
+      <div class="more">✦ ve daha birçok sürpriz etkinlik! ✦</div>
     </div>
   </div>
 
-  <!-- Alt bilgi -->
+  <div class="polaroid">
+    <div class="tape"></div>
+    <div class="ph"></div>
+    <div class="cap">📍 Genç Ofis Önündeyiz!<small>Pamukkale Üniversitesi</small></div>
+  </div>
+
+  <div class="burst">
+    <svg viewBox="0 0 100 100"><polygon points="98.0,50.0 86.7,59.8 91.6,74.0 76.9,76.9 74.0,91.6 59.8,86.7 50.0,98.0 40.2,86.7 26.0,91.6 23.1,76.9 8.4,74.0 13.3,59.8 2.0,50.0 13.3,40.2 8.4,26.0 23.1,23.1 26.0,8.4 40.2,13.3 50.0,2.0 59.8,13.3 74.0,8.4 76.9,23.1 91.6,26.0 86.7,40.2"/></svg>
+    <span>KATILIM<b>ÜCRETSİZ!</b></span>
+  </div>
+
   <div class="footer">
-    <div class="inv">Tüm gençlerimiz davetlidir!<span>Katılım ücretsizdir.</span></div>
+    <div class="inv">Tüm gençlerimiz davetlidir!<span>Haydi, arkadaşını da getir! 🎉</span></div>
     <div class="place">
       <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
       <span>Pamukkale Üniversitesi<br>Genç Ofis Önü</span>
