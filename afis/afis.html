@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Müzik Atölyesi Afişi</title>
+<style>
+  @page { size: A3; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9edf2; font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  .poster {
+    width: 1190px; height: 1684px; margin: 0 auto; position: relative; overflow: hidden;
+    background: #ffffff; color: #12325c;
+  }
+  /* Üst logo şeridi */
+  .logos { display: flex; justify-content: space-between; align-items: center; padding: 48px 70px 0; }
+  .logos .gsb { height: 92px; }
+  .logos .gm { height: 170px; }
+
+  /* Renkli dalgalar */
+  .waves { position: absolute; left: 0; right: 0; top: 1405px; height: 120px; }
+
+  .hero { position: relative; text-align: center; margin-top: 40px; padding: 0 70px; }
+  .kicker {
+    display: inline-block; background: #1e73c8; color: #fff; font-weight: 700;
+    font-size: 30px; letter-spacing: 6px; padding: 12px 34px; border-radius: 40px;
+  }
+  h1 {
+    font-size: 160px; line-height: 1.0; font-weight: 900; letter-spacing: -2px;
+    margin-top: 36px; color: #1e73c8;
+  }
+  h1 .w2 { display: block; color: #f07a10; }
+  .tag {
+    font-size: 36px; font-weight: 700; margin-top: 44px; color: #12325c; line-height: 1.3;
+  }
+  .tag em { font-style: normal; color: #d7301e; }
+
+  .badges { display: flex; justify-content: center; gap: 16px; margin-top: 54px; flex-wrap: wrap; padding: 0 60px; }
+  .badge {
+    font-size: 25px; font-weight: 700; padding: 14px 22px; border-radius: 18px; color: #fff;
+  }
+  .b1 { background: #1e73c8; } .b2 { background: #f07a10; } .b3 { background: #d7301e; } .b4 { background: #4fa31f; }
+
+  .instr {
+    margin: 60px 90px 0; border: 4px solid #1e73c8; border-radius: 28px; padding: 38px 40px;
+    text-align: center;
+  }
+  .instr h2 { font-size: 30px; letter-spacing: 4px; color: #1e73c8; margin-bottom: 18px; }
+  .instr p { font-size: 33px; font-weight: 700; color: #12325c; }
+  .instr p span { color: #f07a10; padding: 0 10px; }
+  .instr small { display: block; font-size: 23px; color: #4a5f7d; margin-top: 16px; font-weight: 400; }
+
+  .info { display: flex; gap: 26px; margin: 54px 90px 0; }
+  .info div { flex: 1; background: #f1f6fc; border-radius: 22px; padding: 26px 30px; }
+  .info h3 { font-size: 24px; letter-spacing: 3px; color: #d7301e; margin-bottom: 10px; }
+  .info p { font-size: 30px; font-weight: 700; line-height: 1.3; }
+
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 150px;
+    background: #1e73c8; color: #fff; display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 34px; font-weight: 700; line-height: 1.35;
+  }
+  .footer small { display: block; font-size: 25px; font-weight: 400; opacity: .9; }
+  .stripe { position: absolute; left: 0; right: 0; bottom: 150px; height: 14px;
+    background: linear-gradient(90deg, #f07a10 0 33%, #4fa31f 33% 66%, #d7301e 66%); }
+  .note { position: absolute; font-size: 90px; font-weight: 700; opacity: .9; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- dekoratif dalgalar ve notalar -->
+  <svg class="waves" viewBox="0 0 1190 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80 C 300 10, 620 120, 1190 30" stroke="#6cbf2a" stroke-width="10" fill="none" opacity=".35"/>
+    <path d="M0 105 C 340 40, 640 120, 1190 60" stroke="#1e73c8" stroke-width="6" fill="none" opacity=".18"/>
+  </svg>
+  <div class="note" style="left:70px; top:400px; color:#f07a10;">♪</div>
+  <div class="note" style="right:80px; top:400px; color:#d7301e;">♫</div>
+  <div class="note" style="left:80px; top:540px; color:#1e73c8; font-size:64px;">♬</div>
+  <div class="note" style="right:90px; top:540px; color:#4fa31f; font-size:70px;">♪</div>
+
+  <div class="logos">
+    <img class="gsb" src="gsb-logo.png" alt="T.C. Gençlik ve Spor Bakanlığı">
+    <img class="gm" src="gm-logo.jpg" alt="Denizli Gençlik Merkezi">
+  </div>
+
+  <div class="hero">
+    <span class="kicker">YENİ ATÖLYE</span>
+    <h1>MÜZİK<span class="w2">ATÖLYESİ</span></h1>
+    <p class="tag">Çalıyor, söylüyor ya da sadece müziği seviyorsan…<br><em>Sen de aramıza katıl!</em></p>
+  </div>
+
+  <div class="badges">
+    <span class="badge b1">Bölüm fark etmez</span>
+    <span class="badge b2">Seviye fark etmez</span>
+    <span class="badge b3">14–29 yaş</span>
+    <span class="badge b4">Ücretsiz</span>
+  </div>
+
+  <div class="instr">
+    <h2>BİRLİKTE ÇALIYORUZ</h2>
+    <p>Bağlama<span>•</span>Gitar<span>•</span>Klavye<span>•</span>Ritim<span>•</span>Vokal</p>
+    <small>Enstrüman çalmıyorsan da yerin hazır: ses-ışık, fotoğraf-video, organizasyon</small>
+  </div>
+
+  <div class="info">
+    <div>
+      <h3>TANIŞMA BULUŞMASI</h3>
+      <p>__ / __ / 2027<br>Saat: __ : __</p>
+    </div>
+    <div>
+      <h3>YER</h3>
+      <p>Denizli<br>Gençlik Merkezi</p>
+    </div>
+  </div>
+
+  <div class="stripe"></div>
+  <div class="footer">
+    <div>Kayıt ve bilgi için gençlik merkezimize başvurabilirsin
+      <small>Dönem sonunda atölye konseri ve katılım belgesi</small>
+    </div>
+  </div>
+</div>
+</body>
+</html>
