@@ -35,7 +35,8 @@ function formOlustur() {
     '📩 Sorularınız için: ' + ILETISIM_EPOSTA
   );
 
-  form.setCollectEmail(true);
+  // Google bazı ayarları zaman zaman değiştiriyor; hata verirse atlanır.
+  guvenli(function () { form.setCollectEmail(true); });
   form.setProgressBar(true);
   form.setAllowResponseEdits(true);
   form.setShowLinkToRespondAgain(false);
@@ -259,11 +260,20 @@ function formOlustur() {
     .setChoiceValues(['18 yaşından büyüğüm', 'Evet, velim onaylıyor', 'Hayır']);
 
   // ===== YANITLARI E-TABLOYA BAĞLA =====
-  var ss = SpreadsheetApp.create(MERKEZ_ADI + ' – Ekip Başvuruları (Yanıtlar)');
-  form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
-
   Logger.log('✅ Form oluşturuldu!');
   Logger.log('✏️ Düzenleme linki : ' + form.getEditUrl());
-  Logger.log('🔗 Paylaşım linki  : ' + form.getPublishedUrl());
-  Logger.log('📊 Yanıt tablosu   : ' + ss.getUrl());
+
+  // Yeni Google Forms sürümünde formlar "yayınlanmamış" oluşturulabiliyor.
+  guvenli(function () { form.setPublished(true); });
+  guvenli(function () { Logger.log('🔗 Paylaşım linki  : ' + form.getPublishedUrl()); });
+
+  guvenli(function () {
+    var ss = SpreadsheetApp.create(MERKEZ_ADI + ' – Ekip Başvuruları (Yanıtlar)');
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+    Logger.log('📊 Yanıt tablosu   : ' + ss.getUrl());
+  });
+}
+
+function guvenli(fn) {
+  try { fn(); } catch (e) { Logger.log('⚠️ Atlandı: ' + e.message); }
 }
